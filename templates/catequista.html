@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chamada</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+        function mostrarJustificativa(id) {
+            let falta = document.getElementById("falta_" + id);
+            let campo = document.getElementById("just_" + id);
+
+            if (falta.checked) {
+                campo.style.display = "block";
+            } else {
+                campo.style.display = "none";
+            }
+        }
+    </script>
+
+</head>
+<body>
+
+<header>Área da Catequista</header>
+
+<div class="container">
+    <h2>Chamada</h2>
+
+    <form action="/registrar_presenca" method="POST">
+
+        <input type="date" name="data" required>
+
+        <table border="1" width="100%">
+            <tr>
+                <th>Nome</th>
+                <th>Presente</th>
+                <th>Falta</th>
+                <th>Justificativa</th>
+            </tr>
+
+            {% for c in criancas %}
+            <tr>
+                <td>{{c[1]}}</td>
+
+                <td>
+                    <input type="radio" name="status_{{c[0]}}" value="Presente"
+                    onclick="mostrarJustificativa('{{c[0]}}')" required>
+                </td>
+
+                <td>
+                    <input type="radio" id="falta_{{c[0]}}" name="status_{{c[0]}}" value="Falta"
+                    onclick="mostrarJustificativa('{{c[0]}}')">
+                </td>
+
+                <td>
+                    <input type="text" id="just_{{c[0]}}" name="justificativa_{{c[0]}}"
+                    placeholder="Motivo..." style="display:none;">
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <br>
+        <button>Salvar</button>
+
+    </form>
+</div>
+
+</body>
+</html>

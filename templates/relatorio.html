@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Relatório</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header>Relatório de Presença</header>
+
+<nav>
+    <a href="/admin">Voltar</a>
+    <a href="/deslogar">Sair</a>
+</nav>
+
+<div class="container">
+
+    <h2>Filtrar Relatório</h2>
+
+    <form method="POST">
+
+        <label>Turma:</label>
+        <select name="turma_id">
+            {% for t in turmas %}
+            <option value="{{t[0]}}">{{t[1]}}</option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Mês:</label>
+        <input type="month" name="mes" required>
+
+        <br><br>
+
+        <button>Buscar</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Resultado</h2>
+
+    {% if dados %}
+
+    <table border="1" width="100%" cellpadding="10">
+        <tr>
+            <th>Nome</th>
+            <th>Presenças</th>
+            <th>Faltas</th>
+            <th>Frequência (%)</th>
+            <th>Justificativas</th>
+        </tr>
+
+        {% for d in dados %}
+        <tr>
+            <td>{{d[0]}}</td>
+            <td>{{d[1]}}</td>
+            <td>{{d[2]}}</td>
+            <td>{{d[3]}}%</td>
+            <td>{{d[4]}}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+        <p>Nenhum resultado encontrado.</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
